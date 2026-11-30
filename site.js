@@ -162,7 +162,7 @@
           credentials: 'PhD en Psicología (UNSW Sydney) · B.Sc. Psicología (UNAM) · Ex-postdoc, Penn Center for Neuroaesthetics (UPenn)',
           text: 'Diseño científico, entrevistas comunitarias y coordinación general del proyecto SECIHTI. Investiga estética empírica, visión y salud digital; lidera el desarrollo de la app de realidad aumentada.',
         },
-        { name: 'Jeffrey Vadala', initials: 'JV', photo: 'assets/team-jeffrey.jpg', url: '', role: 'Desarrollo de la app', credentials: '', text: 'Construcción técnica de la aplicación educativa en dispositivos móviles.' },
+        { name: 'Dr. Jeffrey Vadala', initials: 'JV', photo: 'assets/team-jeffrey.jpg', url: 'https://neuroaesthetics.med.upenn.edu/chatlab.html', role: 'Realidad aumentada y desarrollo de la app · University of Pennsylvania', credentials: 'PhD en Antropología, University of Florida (2016) · Investigador, Penn Center for Neuroaesthetics', text: 'Dirige el laboratorio de realidad virtual de Penn Neurology y combina programación, neurociencia, antropología y arqueología para estudiar cómo los entornos transforman la percepción y la experiencia humana. Su trayectoria incluye investigaciones con realidad virtual y aumentada en sitios mayas de Yucatán y Belice, así como docencia sobre mundos virtuales en Penn. En Villa Victoria aporta esa experiencia interdisciplinaria al desarrollo de la app educativa y sus experiencias de realidad aumentada.', linkLabel: 'Perfil académico en Penn' },
         { name: 'Inhala / Mallinalli', initials: 'M', photo: '', url: '', role: 'Articulación local', credentials: '', text: 'Espacio, dinámica comunitaria y apoyo en Villa Victoria.' },
       ],
       mediaTitle: 'Fotos y videos',
@@ -272,7 +272,7 @@
           credentials: 'PhD in Psychology (UNSW Sydney) · B.Sc. Psychology (UNAM) · Former postdoc, Penn Center for Neuroaesthetics (UPenn)',
           text: 'Scientific design, community interviews and overall coordination of the SECIHTI project. Researches empirical aesthetics, vision and digital health; leads development of the augmented-reality app.',
         },
-        { name: 'Jeffrey Vadala', initials: 'JV', photo: 'assets/team-jeffrey.jpg', url: '', role: 'App Development', credentials: '', text: 'Technical build of the educational mobile application.' },
+        { name: 'Dr. Jeffrey Vadala', initials: 'JV', photo: 'assets/team-jeffrey.jpg', url: 'https://neuroaesthetics.med.upenn.edu/chatlab.html', role: 'Augmented Reality and App Development · University of Pennsylvania', credentials: 'PhD in Anthropology, University of Florida (2016) · Researcher, Penn Center for Neuroaesthetics', text: 'He directs the Penn Neurology VR Laboratory, bringing together programming, neuroscience, anthropology and archaeology to investigate how environments shape human perception and experience. His work includes virtual- and augmented-reality research at Maya sites in Yucatán and Belize, alongside teaching on virtual worlds at Penn. For Villa Victoria, he brings this interdisciplinary expertise to the educational app and its augmented-reality experiences.', linkLabel: 'Academic profile at Penn' },
         { name: 'Inhala / Mallinalli', initials: 'M', photo: '', url: '', role: 'Local Liaison', credentials: '', text: 'Space, community dynamics and support in Villa Victoria.' },
       ],
       mediaTitle: 'Photos and Videos',
@@ -382,7 +382,7 @@
           credentials: 'PhD Psychologie (UNSW Sydney) · B.Sc. Psychologie (UNAM) · Ehem. Postdoc, Penn Center for Neuroaesthetics (UPenn)',
           text: 'Wissenschaftliches Design, Gemeindeinterviews und Gesamtkoordination des SECIHTI-Projekts. Forscht zu empirischer Ästhetik, Sehen und digitaler Gesundheit; leitet die Entwicklung der Augmented-Reality-App.',
         },
-        { name: 'Jeffrey Vadala', initials: 'JV', photo: 'assets/team-jeffrey.jpg', url: '', role: 'App-Entwicklung', credentials: '', text: 'Technischer Aufbau der Bildungs-App für mobile Geräte.' },
+        { name: 'Dr. Jeffrey Vadala', initials: 'JV', photo: 'assets/team-jeffrey.jpg', url: 'https://neuroaesthetics.med.upenn.edu/chatlab.html', role: 'Augmented Reality und App-Entwicklung · University of Pennsylvania', credentials: 'PhD in Anthropologie, University of Florida (2016) · Forscher, Penn Center for Neuroaesthetics', text: 'Er leitet das VR-Labor der Penn Neurology und verbindet Programmierung, Neurowissenschaften, Anthropologie und Archäologie, um den Einfluss von Umgebungen auf Wahrnehmung und Erleben zu untersuchen. Zu seiner Arbeit gehören Forschungen mit Virtual und Augmented Reality an Maya-Stätten in Yucatán und Belize sowie Lehrveranstaltungen über virtuelle Welten an der Penn. Diese interdisziplinäre Erfahrung bringt er in die Bildungs-App und ihre Augmented-Reality-Erlebnisse für Villa Victoria ein.', linkLabel: 'Wissenschaftliches Profil bei Penn' },
         { name: 'Inhala / Mallinalli', initials: 'M', photo: '', url: '', role: 'Lokale Vernetzung', credentials: '', text: 'Raum, Gemeindedynamik und Unterstützung in Villa Victoria.' },
       ],
       mediaTitle: 'Fotos und Videos',
@@ -590,7 +590,7 @@
         ? `<img class="avatar avatar--photo" src="${esc(p.photo)}" alt="${esc(p.name)}" width="800" height="800" loading="lazy">`
         : `<div class="avatar" aria-hidden="true">${esc(p.initials || '')}</div>`;
       const link = p.url
-        ? `<a class="team-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.url.replace(/^https?:\/\//, ''))}</a>`
+        ? `<a class="team-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.linkLabel || p.url.replace(/^https?:\/\//, ''))}</a>`
         : '';
       const creds = p.credentials ? `<p class="team-creds">${esc(p.credentials)}</p>` : '';
       return `<article class="team-card${hasPhoto ? ' has-photo' : ''}">
