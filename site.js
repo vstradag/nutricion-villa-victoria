@@ -441,6 +441,139 @@
     T[code].links.unshift({ href: "mazahua.html", title: copy.card, text: copy.cardText, external: false });
   });
 
+  const NAVIGATION_TEXT = {
+  "es": {
+    "menuLabel": "Menú",
+    "navLabel": "Navegación principal",
+    "skipLink": "Saltar al contenido",
+    "nav": [
+      [
+        "#que-es",
+        "El proyecto"
+      ],
+      [
+        "#equipo",
+        "Equipo"
+      ],
+      [
+        "#participar",
+        "Participar"
+      ],
+      [
+        "#centro",
+        "Comunidad"
+      ],
+      [
+        "#lengua",
+        "Lengua y alimentos"
+      ],
+      [
+        "#etapa",
+        "Calendario"
+      ],
+      [
+        "#ciencia",
+        "Ciencia y ética"
+      ],
+      [
+        "#galeria",
+        "Galería"
+      ],
+      [
+        "#enlaces",
+        "Recursos"
+      ]
+    ]
+  },
+  "en": {
+    "menuLabel": "Menu",
+    "navLabel": "Main navigation",
+    "skipLink": "Skip to content",
+    "nav": [
+      [
+        "#que-es",
+        "Project"
+      ],
+      [
+        "#equipo",
+        "Team"
+      ],
+      [
+        "#participar",
+        "Take part"
+      ],
+      [
+        "#centro",
+        "Community"
+      ],
+      [
+        "#lengua",
+        "Language and food"
+      ],
+      [
+        "#etapa",
+        "Timeline"
+      ],
+      [
+        "#ciencia",
+        "Science and ethics"
+      ],
+      [
+        "#galeria",
+        "Gallery"
+      ],
+      [
+        "#enlaces",
+        "Resources"
+      ]
+    ]
+  },
+  "de": {
+    "menuLabel": "Menü",
+    "navLabel": "Hauptnavigation",
+    "skipLink": "Zum Inhalt springen",
+    "nav": [
+      [
+        "#que-es",
+        "Projekt"
+      ],
+      [
+        "#equipo",
+        "Team"
+      ],
+      [
+        "#participar",
+        "Mitmachen"
+      ],
+      [
+        "#centro",
+        "Gemeinschaft"
+      ],
+      [
+        "#lengua",
+        "Sprache und Essen"
+      ],
+      [
+        "#etapa",
+        "Zeitplan"
+      ],
+      [
+        "#ciencia",
+        "Wissenschaft und Ethik"
+      ],
+      [
+        "#galeria",
+        "Galerie"
+      ],
+      [
+        "#enlaces",
+        "Materialien"
+      ]
+    ]
+  }
+};
+  Object.entries(NAVIGATION_TEXT).forEach(([code, copy]) => Object.assign(T[code], copy));
+
   const STORE_LANG = 'proyecto-vv-lang';
   let lang = 'es';
 
@@ -463,80 +596,7 @@
     return 'es';
   };
 
-  /* ---------- section 01 reading focus (replaces typewriter) ----------
-     Full text is always in the DOM and readable. As you scroll through the
-     band, words brighten — the reader controls the pace (NN/g + editorial pattern).
-  */
-  let readFocusKill = null;
-
-  const wrapReadWords = (root) => {
-    const texts = [];
-    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) texts.push(walk.currentNode);
-    texts.forEach((node) => {
-      const raw = node.textContent;
-      if (!raw || !raw.trim()) return;
-      const frag = document.createDocumentFragment();
-      raw.split(/(\s+)/).forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) {
-          frag.appendChild(document.createTextNode(part));
-          return;
-        }
-        const span = document.createElement('span');
-        span.className = 'rf-word';
-        span.textContent = part;
-        frag.appendChild(span);
-      });
-      node.parentNode.replaceChild(frag, node);
-    });
-  };
-
-  const killReadFocus = () => {
-    if (readFocusKill) { readFocusKill(); readFocusKill = null; }
-  };
-
-  const mountReadFocus = () => {
-    const el = $('#whatProse');
-    if (!el) return;
-    killReadFocus();
-    el.innerHTML = T[L()].whatBody;
-    el.classList.remove('is-static');
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
-      el.classList.add('is-static');
-      return;
-    }
-
-    wrapReadWords(el);
-    const words = el.querySelectorAll('.rf-word');
-    if (!words.length) {
-      el.classList.add('is-static');
-      return;
-    }
-
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.set(words, { opacity: 0.38 });
-    const tween = gsap.to(words, {
-      opacity: 1,
-      ease: 'none',
-      stagger: 0.06,
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 78%',
-        end: 'bottom 42%',
-        scrub: 0.55,
-      },
-    });
-    readFocusKill = () => {
-      if (tween.scrollTrigger) tween.scrollTrigger.kill();
-      tween.kill();
-    };
-  };
-
   const renderText = () => {
-    lang = detectLang();
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach((el) => {
       const k = el.dataset.t;
@@ -545,7 +605,6 @@
       if (v.includes('<')) el.innerHTML = v; else el.textContent = v;
     });
     document.querySelectorAll('[data-t-html]').forEach((el) => {
-      if (el.id === 'whatProse') return; // mounted by reading-focus
       const k = el.dataset.tHtml;
       el.innerHTML = T[L()][k];
     });
@@ -561,6 +620,7 @@
 
   const renderNav = () => {
     const nav = $('#nav');
+    nav.setAttribute('aria-label', t('navLabel'));
     nav.innerHTML = T[L()].nav.map(([href, label]) =>
       `<a href="${href}">${label}</a>`).join('');
   };
@@ -633,13 +693,15 @@
   const renderLinks = () => {
     $('#link-cards').innerHTML = T[L()].links.map((lnk) => {
       const disabled = lnk.needsUrl && !lnk.href;
-      const href = disabled ? '#' : lnk.href;
+      const href = lnk.href;
       const extra = lnk.external && !disabled ? ' target="_blank" rel="noopener noreferrer"' : '';
       const note = disabled ? (t('linkSoon') || '') : '';
-      return `<a class="link-card${disabled ? ' is-disabled' : ''}" href="${href}"${extra}>
+      const tag = disabled ? 'div' : 'a';
+      const attributes = disabled ? ' aria-disabled="true"' : ` href="${esc(href)}"${extra}`;
+      return `<${tag} class="link-card${disabled ? ' is-disabled' : ''}"${attributes}>
         <h3>${lnk.title}${note}</h3>
         <p>${lnk.text}</p>
-      </a>`;
+      </${tag}>`;
     }).join('');
   };
 
@@ -652,260 +714,42 @@
     renderTeam();
     renderMedia();
     renderLinks();
+    document.dispatchEvent(new Event("site:rendered"));
   };
 
-  /* ---------- motion (preloader + cinematic hero) ---------- */
-  const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Wrap each word of the heading so it can be staggered in. Re-run after a language switch.
-  function splitWords(el) {
-    if (!el) return [];
-    const text = el.textContent.trim();
-    el.innerHTML = text.split(/\s+/).map((w) => `<span class="word">${esc(w)}</span>`).join(' ');
-    return Array.from(el.querySelectorAll('.word'));
-  }
-
-  function revealHero(immediate) {
-    const heading = $('#heroHeading');
-    const words = splitWords(heading);
-    if (!hasGsap || reduceMotion || immediate) {
-      words.forEach((w) => { w.style.opacity = '1'; });
-      ['.hero__tag', '.hero__sub', '.hero__cta', '.hero__note', '.hero__scroll-indicator'].forEach((s) => {
-        const el = document.querySelector(s);
-        if (el) el.style.opacity = '1';
-      });
-      return;
-    }
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.fromTo('.hero__tag', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 0.25)
-      .fromTo(words, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.05 }, 0.45)
-      .fromTo('.hero__sub', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 1.05)
-      .fromTo('.hero__cta', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 1.25)
-      .fromTo('.hero__note', { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.45)
-      .fromTo('.hero__scroll-indicator', { opacity: 0 }, { opacity: 1, duration: 1 }, 1.6);
-  }
-
-  function initHeroScroll() {
-    if (!hasGsap || reduceMotion) return;
-    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
-
-    ScrollTrigger.create({
-      trigger: '.hero',
-      start: 'top top',
-      end: 'bottom bottom',
-      pin: '.hero__pin',
-      pinSpacing: false,
-    });
-
-    // The video slowly pushes in and the overlay deepens as the hero scrolls away.
-    gsap.to('.hero__video', {
-      scale: 1.12,
-      ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: true },
-    });
-
-    gsap.fromTo('.hero__overlay',
-      { opacity: 1 },
-      {
-        opacity: 1,
-        background: 'linear-gradient(to bottom, rgba(20,17,13,0.78) 0%, rgba(20,17,13,0.62) 40%, rgba(20,17,13,0.62) 60%, rgba(20,17,13,0.96) 100%)',
-        ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: '60% bottom', scrub: true },
-      });
-
-    gsap.fromTo('.hero__content', { y: 0, opacity: 1, scale: 1 }, {
-      y: -120,
-      opacity: 0,
-      scale: 0.94,
-      ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: '5% top', end: '35% top', scrub: true },
-    });
-
-    gsap.to('.hero__scroll-indicator', {
-      opacity: 0,
-      ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: '2% top', end: '10% top', scrub: true },
-    });
-
-    // Header theme follows whatever band is directly beneath it (see syncHeadTheme below).
-
-    // Sections ease in as they arrive.
-    gsap.utils.toArray('.reveal-up').forEach((el, i) => {
-      gsap.fromTo(el, { y: 36, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: (i % 2) * 0.12,
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-      });
-    });
-
-    gsap.utils.toArray('main .section h2').forEach((h) => {
-      gsap.fromTo(h, { y: 24, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
-        scrollTrigger: { trigger: h, start: 'top 90%', once: true },
-      });
-    });
-
-    // Section eyebrows: the hairline draws in like the preloader bar.
-    gsap.utils.toArray('.sec-eyebrow').forEach((eb) => {
-      const line = eb.querySelector('.sec-line');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: eb, start: 'top 92%', once: true } });
-      tl.fromTo(eb, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 0);
-      if (line) tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'power3.out' }, 0.1);
-    });
-
-    // Lists and grids: children arrive one after another, same curve as the hero words.
-    gsap.utils.toArray('[data-stagger]').forEach((box) => {
-      const items = Array.from(box.children);
-      if (!items.length) return;
-      gsap.fromTo(items, { y: 28, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.85, ease: 'power3.out', stagger: 0.09,
-        scrollTrigger: { trigger: box, start: 'top 86%', once: true },
-      });
-    });
-
-    // Photo / video bands: the background drifts slowly, like the hero video pushing in.
-    gsap.utils.toArray('.section__bg').forEach((bg) => {
-      gsap.fromTo(bg, { yPercent: -8 }, {
-        yPercent: 8, ease: 'none',
-        scrollTrigger: { trigger: bg.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
-      });
-    });
-
-    // Smooth in-page navigation, offset for the fixed header.
-    document.querySelectorAll('a[href^="#"]').forEach((a) => {
-      a.addEventListener('click', (e) => {
-        const id = a.getAttribute('href');
-        if (!id || id === '#') return;
-        const target = document.querySelector(id);
-        if (!target) return;
-        e.preventDefault();
-        gsap.to(window, { scrollTo: { y: target, offsetY: id === '#top' ? 0 : 72 }, duration: 1.1, ease: 'power3.inOut' });
-      });
-    });
-  }
-
-  // Section 01: muted looping B-roll — play only while visible (no voiceover).
-  function initBandVideos() {
-    document.querySelectorAll('.section__video').forEach((video) => {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) video.play().catch(() => {});
-          else video.pause();
-        });
-      }, { threshold: 0.2 });
-      io.observe(video.closest('.section') || video);
-    });
-  }
-
-  function initPreloader(onComplete) {
-    const pre = $('#preloader');
-    const bar = $('#preloaderBar');
-    const pct = $('#preloaderPct');
-    if (!pre || !hasGsap || reduceMotion) {
-      document.body.classList.remove('is-loading');
-      if (pre) pre.remove();
-      onComplete();
-      return;
-    }
-
-    let loaded = 0;
-    let total = 0;
-    let shown = 0;
-    let target = 0;
-    let raf = null;
-    const mark = () => { loaded = Math.min(loaded + 1, total); target = Math.round((loaded / total) * 100); };
-
-    const video = $('#heroVideo');
-    if (video) {
-      total++;
-      if (video.readyState >= 3) mark();
-      else {
-        video.addEventListener('canplay', mark, { once: true });
-        setTimeout(() => { if (loaded < total) mark(); }, 6000);
-      }
-    }
-    if (document.fonts && document.fonts.ready) { total++; document.fonts.ready.then(mark); }
-    const poster = new Image();
-    total++;
-    poster.onload = mark; poster.onerror = mark;
-    poster.src = 'assets/hero-poster.jpg';
-    if (total === 0) { total = 1; mark(); }
-
-    const minShow = 900;
-    const started = performance.now();
-    const maxWait = setTimeout(() => { loaded = total; target = 100; }, 9000);
-
-    function tick() {
-      shown += (target - shown) * 0.14;
-      const r = Math.round(shown);
-      pct.textContent = String(r);
-      bar.style.width = `${r}%`;
-      if (r >= 100 && target >= 100 && performance.now() - started > minShow) {
-        cancelAnimationFrame(raf);
-        pct.textContent = '100';
-        bar.style.width = '100%';
-        setTimeout(reveal, 350);
-        return;
-      }
-      raf = requestAnimationFrame(tick);
-    }
-    raf = requestAnimationFrame(tick);
-
-    function reveal() {
-      clearTimeout(maxWait);
-      document.body.classList.remove('is-loading');
-      if (video) video.play().catch(() => {});
-      gsap.timeline({ onComplete: () => { pre.remove(); onComplete(); } })
-        .to('.preloader__counter', { y: -20, opacity: 0, duration: 0.4, ease: 'power2.in' }, 0)
-        .to('.preloader__bar-wrap', { scaleX: 0, opacity: 0, duration: 0.4, ease: 'power2.in' }, 0.1)
-        .to('.preloader__logo', { y: -20, opacity: 0, duration: 0.4, ease: 'power2.in' }, 0.15)
-        .to(pre, { yPercent: -100, duration: 0.85, ease: 'power3.inOut' }, 0.4)
-        .add(() => revealHero(false), 0.75);
-    }
-  }
-
+  // Rendering is independent from scrolling, video playback and third-party libraries.
   document.querySelectorAll('[data-lang]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      const anchor = window.siteNavigation?.capturePosition();
       lang = btn.dataset.lang;
-      try { localStorage.setItem(STORE_LANG, lang); } catch (e) { /* ignore */ }
+      try { localStorage.setItem(STORE_LANG, lang); } catch (e) { /* selection still works */ }
       renderAll();
-      // The heading was re-rendered as plain text; show it without replaying the intro.
-      revealHero(true);
-      mountReadFocus();
-      if (hasGsap && !reduceMotion) ScrollTrigger.refresh();
+      window.siteNavigation?.restorePosition(anchor);
     });
   });
 
-  /* ---------- header theme: light text over dark bands, ink over light ones ---------- */
-  const head = $('.site-head');
-  const DARK_ZONES = '.hero, .section--dark, .site-foot';
-  function syncHeadTheme() {
-    if (!head) return;
-    const probe = document.elementFromPoint(24, head.offsetHeight + 8);
-    head.classList.toggle('is-over-hero', Boolean(probe && probe.closest(DARK_ZONES)));
-  }
-  let headTicking = false;
-  function onScroll() {
-    if (headTicking) return;
-    headTicking = true;
-    requestAnimationFrame(() => { syncHeadTheme(); headTicking = false; });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => { syncHeadTheme(); onScroll(); });
-  window.addEventListener('load', () => { syncHeadTheme(); onScroll(); });
-  syncHeadTheme();
-
-  renderAll();
-  initPreloader(() => {
-    initHeroScroll();
-    initBandVideos();
-    mountReadFocus();
-    if (hasGsap && !reduceMotion) ScrollTrigger.refresh();
-    syncHeadTheme();
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const videos = Array.from(document.querySelectorAll('video'));
+  const visibleVideos = new Set();
+  const syncVideos = () => videos.forEach((video) => {
+    if (!motionPreference.matches && !document.hidden && visibleVideos.has(video)) {
+      video.play().catch(() => {});
+    } else video.pause();
   });
-  if (!hasGsap || reduceMotion) {
-    revealHero(true);
-    initBandVideos();
-    mountReadFocus();
-  }
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visibleVideos.add(entry.target);
+      else visibleVideos.delete(entry.target);
+    });
+    syncVideos();
+  }, { threshold: 0.1 });
+  videos.forEach((video) => {
+    video.removeAttribute('autoplay');
+    videoObserver.observe(video);
+  });
+  motionPreference.addEventListener('change', syncVideos);
+  document.addEventListener('visibilitychange', syncVideos);
+
+  lang = detectLang();
+  renderAll();
 })();

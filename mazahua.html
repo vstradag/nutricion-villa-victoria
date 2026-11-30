@@ -6,10 +6,17 @@
 <style>
 :root{color-scheme:light;--ink:#25281e;--paper:#f6f2e8;--green:#415334;--line:#d6d3c4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}a{color:var(--green)}header,main,footer{max-width:1080px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);font-size:14px}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px}h1{font:clamp(38px,7vw,76px)/1.1 Georgia,serif;margin:22px 0}h2{font:32px/1.2 Georgia,serif}.intro{max-width:750px}.notice{border-left:4px solid #a4772c;background:#ede5d3;padding:18px 22px;margin:28px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{padding:26px;background:#fffcf5;border:1px solid var(--line);border-radius:8px}.word{font:34px/1.25 Georgia,serif;margin:0 0 8px}audio{display:block;width:100%;margin:24px 0 14px}.muted{color:#626558;font-size:14px}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:3px 12px;font-size:12px}.sources{padding-left:22px}.cta{display:inline-block;background:var(--green);color:white;padding:13px 22px;border-radius:4px;text-decoration:none;margin-top:22px}footer{border-top:1px solid var(--line);font-size:13px;margin-top:30px}@media(max-width:720px){.grid{grid-template-columns:1fr}header,main,footer{padding:22px}header{flex-wrap:wrap}}
 </style>
+<link rel="stylesheet" href="navigation.css?v=20261130-4">
 </head>
-<body>
-<header><a href="index.html">Nutrición en RA · Villa Victoria</a><span class="tag">Mazahua / Español · Muestra inicial</span></header>
-<main>
+<body id="top">
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<header class="site-head"><div class="head-row">
+<a class="brand" href="index.html"><span class="brand-kicker">DIVULGACION-2025-1352</span><span class="brand-title">Nutrición en RA · Villa Victoria</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+<nav class="nav" id="nav" aria-label="Navegación principal"><a href="index.html#que-es">El proyecto</a><a href="index.html#equipo">Equipo</a><a href="index.html#participar">Participar</a><a href="index.html#centro">Comunidad</a><a href="mazahua.html" aria-current="page">Mazahua / Español</a><a href="index.html#enlaces">Recursos</a></nav>
+<div class="head-actions"><a class="mazahua-entry" href="index.html#lengua">Volver al proyecto</a><span class="tag">Muestra inicial</span></div>
+</div></header>
+<main id="main" tabindex="-1">
 <div class="eyebrow">Nutrición en RA · Lengua y vida cotidiana</div>
 <h1>Alimentos, palabras<br>y comunidad</h1>
 <p class="intro">Hablar de alimentación también es escuchar las palabras con las que se nombran la comida, la tierra y la vida compartida. En este proyecto de divulgación en Villa Victoria, abrimos un pequeño espacio al mazahua junto al español para reconocer esa relación y acercarnos a ella con respeto.</p>
@@ -36,4 +43,5 @@
 <p><a href="index.html#lengua">Volver al proyecto y su contexto comunitario</a></p>
 </main>
 <footer>DIVULGACION-2025-1352 · Muestra bilingüe inicial · 30 de noviembre de 2026 · Pendiente de revisión lingüística comunitaria.</footer>
+<script src="navigation.js?v=20261130-4"></script>
 </body></html>
