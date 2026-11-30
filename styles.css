@@ -1146,3 +1146,9 @@ body.is-loading .site-head { transform: translateY(-110%); }
 
 /* Keep the language collection heading readable after locale switches. */
 #languageTitle { opacity: 1 !important; transform: none !important; }
+
+/* A direct, visible route to the bilingual collection on every screen. */
+.head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mazahua-entry { color: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
+.mazahua-entry:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+img[src="assets/team-jeffrey.jpg"] { object-position: center 32%; }
