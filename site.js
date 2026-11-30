@@ -406,6 +406,41 @@
     },
   };
 
+  // Context for the sourced Mazahua–Spanish collection; not a full language locale.
+  const LANGUAGE_CONTEXT = {
+  "es": {
+    "languageEyebrow": "Lengua y vida cotidiana",
+    "languageTitle": "Alimentos, palabras y comunidad",
+    "languageBody": "<p>La divulgación sobre alimentación en Villa Victoria también necesita escuchar cómo se nombran los alimentos y la vida compartida. Por eso damos un lugar al mazahua junto al español, con una pequeña muestra de palabras documentadas y audio para explorar.</p><p>Es un inicio abierto a la revisión de hablantes. Reconocemos la diversidad entre localidades y la autoridad de las personas sobre cómo se comparte su lengua.</p>",
+    "languageCta": "Explorar la muestra mazahua–español",
+    "languageNote": "Tres expresiones con fuentes y audio sintético; todavía no es una traducción completa ni está validada por las comunidades participantes. La página de la muestra se presenta en español y mazahua.",
+    "card": "Palabras, alimentos y comunidad",
+    "cardText": "Explora una muestra mazahua–español con fuentes, audio sintético y contexto de uso."
+  },
+  "en": {
+    "languageEyebrow": "Language and everyday life",
+    "languageTitle": "Food, words and community",
+    "languageBody": "<p>Food education in Villa Victoria also calls for listening to the words used to name food and shared life. We make space for Mazahua alongside Spanish through a small collection of documented expressions and audio to explore.</p><p>This is a starting point for speaker review. We recognize differences between localities and people’s authority over how their language is shared.</p>",
+    "languageCta": "Explore the Mazahua–Spanish collection",
+    "languageNote": "Three sourced expressions with synthetic audio; this is not a complete translation or a resource validated by the participating communities. The collection page is in Spanish and Mazahua.",
+    "card": "Food, words and community",
+    "cardText": "Explore a Mazahua–Spanish collection with sources, synthetic audio and context."
+  },
+  "de": {
+    "languageEyebrow": "Sprache und Alltag",
+    "languageTitle": "Essen, Worte und Gemeinschaft",
+    "languageBody": "<p>Ernährungsbildung in Villa Victoria bedeutet auch, den Wörtern für Lebensmittel und das gemeinsame Leben zuzuhören. Eine kleine Sammlung belegter Ausdrücke mit Hörbeispielen gibt dem Mazahua neben dem Spanischen Raum.</p><p>Die Sammlung ist ein Ausgangspunkt für die Prüfung durch Sprechende. Wir erkennen örtliche Unterschiede und das Recht der Menschen an, über die Weitergabe ihrer Sprache zu entscheiden.</p>",
+    "languageCta": "Mazahua–Spanisch entdecken",
+    "languageNote": "Drei Ausdrücke mit Quellen und synthetischem Audio; noch keine vollständige oder von den beteiligten Gemeinden bestätigte Übersetzung. Die Sammlungsseite ist auf Spanisch und Mazahua.",
+    "card": "Essen, Worte und Gemeinschaft",
+    "cardText": "Mazahua–Spanisch entdecken: mit Quellen, synthetischem Audio und Erläuterungen."
+  }
+};
+  Object.entries(LANGUAGE_CONTEXT).forEach(([code, copy]) => {
+    Object.assign(T[code], copy);
+    T[code].links.unshift({ href: "mazahua.html", title: copy.card, text: copy.cardText, external: false });
+  });
+
   const STORE_LANG = 'proyecto-vv-lang';
   let lang = 'es';
 

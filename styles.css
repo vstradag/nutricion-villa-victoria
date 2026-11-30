@@ -1143,3 +1143,6 @@ body.is-loading .site-head { transform: translateY(-110%); }
   .nav { display: none; }
   .hero__content { padding-top: 64px; }
 }
+
+/* Keep the language collection heading readable after locale switches. */
+#languageTitle { opacity: 1 !important; transform: none !important; }
