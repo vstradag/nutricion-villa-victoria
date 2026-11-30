@@ -960,7 +960,7 @@ img[src="assets/team-jeffrey.jpg"] { object-position: center 32%; }
 .video-toggle { position: absolute; right: 20px; bottom: 20px; z-index: 4; min-height: 44px; padding: 10px 16px; border: 1px solid #fff9; border-radius: 999px; background: #171410df; color: #fffdf8; font: 600 13px var(--body); cursor: pointer; }
 .video-toggle[hidden] { display: none; }
 .video-toggle:disabled { cursor: default; }
-img[src="assets/team-malli.jpg"] { object-position: center 44%; }
+img[src="assets/team-malli-v2.jpg"] { object-position: center 44%; }
 img, video { max-width: 100%; }
 .team-card, .card, .sec-body, .link-card { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) {
