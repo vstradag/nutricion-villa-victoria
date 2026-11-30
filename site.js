@@ -163,7 +163,7 @@
           text: 'Diseño científico, entrevistas comunitarias y coordinación general del proyecto SECIHTI. Investiga estética empírica, visión y salud digital; lidera el desarrollo de la app de realidad aumentada.',
         },
         { name: 'Dr. Jeffrey Vadala', initials: 'JV', photo: 'assets/team-jeffrey.jpg', url: 'https://neuroaesthetics.med.upenn.edu/chatlab.html', role: 'Realidad aumentada y desarrollo de la app · University of Pennsylvania', credentials: 'PhD en Antropología, University of Florida (2016) · Investigador, Penn Center for Neuroaesthetics', text: 'Dirige el laboratorio de realidad virtual de Penn Neurology y combina programación, neurociencia, antropología y arqueología para estudiar cómo los entornos transforman la percepción y la experiencia humana. Su trayectoria incluye investigaciones con realidad virtual y aumentada en sitios mayas de Yucatán y Belice, así como docencia sobre mundos virtuales en Penn. En Villa Victoria aporta esa experiencia interdisciplinaria al desarrollo de la app educativa y sus experiencias de realidad aumentada.', linkLabel: 'Perfil académico en Penn' },
-        { name: 'Inhala / Mallinalli', initials: 'M', photo: '', url: '', role: 'Articulación local', credentials: '', text: 'Espacio, dinámica comunitaria y apoyo en Villa Victoria.' },
+        { name: 'Mallinali Rubalcaba Cantón', initials: 'M', photo: 'assets/team-malli.jpg', url: 'https://www.inhala.mx/proyecto', linkLabel: 'Inhala', role: 'Artista y creativo · Fundador de Inhala', credentials: '', text: 'Artista plástico y chef autodidacta, Malli une sensibilidad visual, imaginación y cocina experimental. Es fundador de Inhala, un proyecto familiar en el bosque de Villa Victoria que reúne naturaleza, hospitalidad y comida artesanal. En el proyecto aporta articulación local y una mirada creativa para acercar la divulgación a la vida cotidiana.' },
       ],
       mediaTitle: 'Fotos y videos',
       mediaIntro: 'Espacios reservados para imágenes y material audiovisual del proyecto. Solo se publicará contenido con consentimiento y sin datos personales.',
@@ -273,7 +273,7 @@
           text: 'Scientific design, community interviews and overall coordination of the SECIHTI project. Researches empirical aesthetics, vision and digital health; leads development of the augmented-reality app.',
         },
         { name: 'Dr. Jeffrey Vadala', initials: 'JV', photo: 'assets/team-jeffrey.jpg', url: 'https://neuroaesthetics.med.upenn.edu/chatlab.html', role: 'Augmented Reality and App Development · University of Pennsylvania', credentials: 'PhD in Anthropology, University of Florida (2016) · Researcher, Penn Center for Neuroaesthetics', text: 'He directs the Penn Neurology VR Laboratory, bringing together programming, neuroscience, anthropology and archaeology to investigate how environments shape human perception and experience. His work includes virtual- and augmented-reality research at Maya sites in Yucatán and Belize, alongside teaching on virtual worlds at Penn. For Villa Victoria, he brings this interdisciplinary expertise to the educational app and its augmented-reality experiences.', linkLabel: 'Academic profile at Penn' },
-        { name: 'Inhala / Mallinalli', initials: 'M', photo: '', url: '', role: 'Local Liaison', credentials: '', text: 'Space, community dynamics and support in Villa Victoria.' },
+        { name: 'Mallinali Rubalcaba Cantón', initials: 'M', photo: 'assets/team-malli.jpg', url: 'https://www.inhala.mx/proyecto', linkLabel: 'Inhala', role: 'Artist and creative · Founder of Inhala', credentials: '', text: 'A visual artist and self-taught chef, Malli brings together visual expression, imagination and experimental cooking. He founded Inhala, a family project in the forests of Villa Victoria combining nature, hospitality and artisanal food. He contributes local connections and a creative perspective on bringing science into everyday life.' },
       ],
       mediaTitle: 'Photos and Videos',
       mediaIntro: 'Reserved slots for project images and clips. Only material with consent and no personal data will be published.',
@@ -383,7 +383,7 @@
           text: 'Wissenschaftliches Design, Gemeindeinterviews und Gesamtkoordination des SECIHTI-Projekts. Forscht zu empirischer Ästhetik, Sehen und digitaler Gesundheit; leitet die Entwicklung der Augmented-Reality-App.',
         },
         { name: 'Dr. Jeffrey Vadala', initials: 'JV', photo: 'assets/team-jeffrey.jpg', url: 'https://neuroaesthetics.med.upenn.edu/chatlab.html', role: 'Augmented Reality und App-Entwicklung · University of Pennsylvania', credentials: 'PhD in Anthropologie, University of Florida (2016) · Forscher, Penn Center for Neuroaesthetics', text: 'Er leitet das VR-Labor der Penn Neurology und verbindet Programmierung, Neurowissenschaften, Anthropologie und Archäologie, um den Einfluss von Umgebungen auf Wahrnehmung und Erleben zu untersuchen. Zu seiner Arbeit gehören Forschungen mit Virtual und Augmented Reality an Maya-Stätten in Yucatán und Belize sowie Lehrveranstaltungen über virtuelle Welten an der Penn. Diese interdisziplinäre Erfahrung bringt er in die Bildungs-App und ihre Augmented-Reality-Erlebnisse für Villa Victoria ein.', linkLabel: 'Wissenschaftliches Profil bei Penn' },
-        { name: 'Inhala / Mallinalli', initials: 'M', photo: '', url: '', role: 'Lokale Vernetzung', credentials: '', text: 'Raum, Gemeindedynamik und Unterstützung in Villa Victoria.' },
+        { name: 'Mallinali Rubalcaba Cantón', initials: 'M', photo: 'assets/team-malli.jpg', url: 'https://www.inhala.mx/proyecto', linkLabel: 'Inhala', role: 'Künstler und Kreativer · Gründer von Inhala', credentials: '', text: 'Als bildender Künstler und autodidaktischer Koch verbindet Malli Gestaltung, Fantasie und experimentelle Küche. Er ist Gründer von Inhala, einem Familienprojekt im Wald von Villa Victoria, das Natur, Gastfreundschaft und handwerkliche Küche zusammenbringt. Im Projekt unterstützt er die lokale Vernetzung und bringt kreative Perspektiven in die Wissenschaftsvermittlung ein.' },
       ],
       mediaTitle: 'Fotos und Videos',
       mediaIntro: 'Reservierte Plätze für Bilder und audiovisuelle Materialien des Projekts. Veröffentlicht wird nur Material mit Einwilligung und ohne personenbezogene Daten.',
@@ -728,27 +728,72 @@
     });
   });
 
-  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const videos = Array.from(document.querySelectorAll('video'));
+  // Muted inline playback follows WebKit policies; a direct button gesture also works when autoplay is denied.
+  // https://webkit.org/blog/6784/new-video-policies-for-ios/
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const videos = Array.from(document.querySelectorAll('.hero__video, .section__video'));
   const visibleVideos = new Set();
+  const userPaused = new WeakSet();
+  const userStarted = new WeakSet();
+  const pending = new WeakSet();
+  const videoLabels = {
+    es: { play: 'Reproducir video', pause: 'Pausar video', error: 'Video no disponible' },
+    en: { play: 'Play video', pause: 'Pause video', error: 'Video unavailable' },
+    de: { play: 'Video abspielen', pause: 'Video pausieren', error: 'Video nicht verfügbar' },
+  };
+  function updateVideoControl(video) {
+    const button = document.querySelector(`[aria-controls="${video.id}"]`);
+    if (!button) return;
+    const labels = videoLabels[L()];
+    button.textContent = video.error ? labels.error : video.paused ? labels.play : labels.pause;
+    button.disabled = Boolean(video.error);
+  }
+  function playVideo(video) {
+    if (pending.has(video) || !video.paused || video.error) return;
+    pending.add(video);
+    video.play().catch(() => { /* Keep the poster and a direct tap-to-play control. */ })
+      .finally(() => { pending.delete(video); updateVideoControl(video); });
+  }
   const syncVideos = () => videos.forEach((video) => {
-    if (!motionPreference.matches && !document.hidden && visibleVideos.has(video)) {
-      video.play().catch(() => {});
-    } else video.pause();
+    const allowed = (!motionPreference.matches && !navigator.connection?.saveData) || userStarted.has(video);
+    if (allowed && !document.hidden && visibleVideos.has(video) && !userPaused.has(video)) playVideo(video);
+    else video.pause();
   });
   const videoObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) visibleVideos.add(entry.target);
-      else visibleVideos.delete(entry.target);
+      const video = videos.find(v => v.closest('section') === entry.target);
+      if (!video) return;
+      if (entry.isIntersecting) visibleVideos.add(video);
+      else visibleVideos.delete(video);
     });
     syncVideos();
-  }, { threshold: 0.1 });
+  }, { threshold: 0 });
   videos.forEach((video) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
     video.removeAttribute('autoplay');
-    videoObserver.observe(video);
+    const button = document.querySelector(`[aria-controls="${video.id}"]`);
+    if (button) button.hidden = false;
+    button?.addEventListener('click', () => {
+      if (video.paused) {
+        userPaused.delete(video);
+        userStarted.add(video);
+        playVideo(video);
+      } else {
+        userPaused.add(video);
+        video.pause();
+      }
+    });
+    ['playing', 'pause', 'error'].forEach(type => video.addEventListener(type, () => updateVideoControl(video)));
+    videoObserver.observe(video.closest('section'));
   });
-  motionPreference.addEventListener('change', syncVideos);
+  motionPreference.addEventListener('change', () => {
+    videos.forEach(v => userStarted.delete(v));
+    syncVideos();
+  });
   document.addEventListener('visibilitychange', syncVideos);
+  document.addEventListener('site:rendered', () => videos.forEach(updateVideoControl));
 
   lang = detectLang();
   renderAll();

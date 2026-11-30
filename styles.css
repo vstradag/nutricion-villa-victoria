@@ -955,3 +955,23 @@ img[src="assets/team-jeffrey.jpg"] { object-position: center 32%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+/* Keep video controls reachable above overlays and preserve narrow-screen grids. */
+.video-toggle { position: absolute; right: 20px; bottom: 20px; z-index: 4; min-height: 44px; padding: 10px 16px; border: 1px solid #fff9; border-radius: 999px; background: #171410df; color: #fffdf8; font: 600 13px var(--body); cursor: pointer; }
+.video-toggle[hidden] { display: none; }
+.video-toggle:disabled { cursor: default; }
+img[src="assets/team-malli.jpg"] { object-position: center 44%; }
+img, video { max-width: 100%; }
+.team-card, .card, .sec-body, .link-card { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .team, .media-grid, .links-grid, .cards { grid-template-columns: minmax(0, 1fr); }
+  .hero__pin { padding: 24px 0 88px; }
+  .hero__content { padding-top: 20px; }
+  .hero__heading { font-size: clamp(2.3rem, 11vw, 3.5rem); }
+  .hero__video { object-position: 50% center; }
+  .section--video { min-height: 0; padding-bottom: 90px; }
+  .video-toggle { right: 16px; bottom: 16px; }
+}
+
+h1, h2, h3 { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .hero__scroll-indicator { display: none; } }
